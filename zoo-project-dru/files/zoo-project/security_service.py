@@ -115,7 +115,9 @@ def securityIn(conf, inputs, outputs):
         return zoo.SERVICE_FAILED
 
     rPath += namespace
-    conf["auth_env"] = {"user": namespace, "cwd": rPath}
+    # Keep what the JWT service stored in auth_env (token "jwt", claims); only set user and cwd.
+    conf.setdefault("auth_env", {})
+    conf["auth_env"].update({"user": namespace, "cwd": rPath})
     conf["lenv"]["fpm_user"] = namespace
     conf["lenv"]["fpm_cwd"] = rPath
     conf["zooServicesNamespace"] = {"namespace": namespace, "cwd": rPath}
