@@ -23,13 +23,13 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 0.12.2
+version: 0.12.3
 
 # This is the version number of the application being deployed. This version number should be
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
-appVersion: "0.2.55"
+appVersion: "0.2.56"
 
 keywords:
   - eoepca
@@ -80,13 +80,18 @@ dependencies:
 
 annotations:
   artifacthub.io/changes: |
-    - kind: fixed
-      description: "Reject null and mistyped JSON execution inputs, emit integer outputs as int64"
+    - kind: security
+      description: "Fix reported security vulnerability"
       links:
-        - name: "Issue 170"
-          url: https://github.com/ZOO-Project/ZOO-Project/issues/170
-        - name: "Issue 168"
-          url: https://github.com/ZOO-Project/ZOO-Project/issues/168
+        - name: "SQL injection via OGC API GET /jobs query filters"
+          url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-6qcq-4gwx-472q
+    - kind: changed
+      description: "Update the nuxt-client image to the latest version 0.1.7"
+    - kind: fixed
+      description: "Fix reported issue #35 from the ZOO-Project charts repository"
+      links:
+        - name: "stage-out writes the results under the subfolder twice"
+          url: https://github.com/ZOO-Project/charts/issues/35
 
   artifacthub.io/signKey: |
     fingerprint: CA7BF6FEE938C3D792D42253922D79D68BED19D4

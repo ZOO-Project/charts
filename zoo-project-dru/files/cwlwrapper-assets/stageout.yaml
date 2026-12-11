@@ -86,7 +86,7 @@ requirements:
           cat_url = sys.argv[1]
           bucket = sys.argv[2]
           subfolder = sys.argv[3]
-          collection_id = subfolder
+          collection_id = os.path.basename(subfolder.rstrip("/"))
 
           print(f"cat_url: {cat_url}", file=sys.stderr)
           print(f"bucket: {bucket}", file=sys.stderr)

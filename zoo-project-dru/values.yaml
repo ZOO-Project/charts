@@ -195,7 +195,7 @@ zoofpm:
   image:
     repository: zooproject/zoo-project
     pullPolicy: IfNotPresent
-    tag: dru-c0ad8e471e3f06c5aac490fcabb6f089fd133244
+    tag: dru-c5213ce521740042a007b775a83c7db33d0817f3
   autoscaling:
     enabled: false
   replicaCount: 1
@@ -220,7 +220,7 @@ zookernel:
   image:
     repository: zooproject/zoo-project
     pullPolicy: IfNotPresent
-    tag: dru-c0ad8e471e3f06c5aac490fcabb6f089fd133244
+    tag: dru-c5213ce521740042a007b775a83c7db33d0817f3
   extraMountPoints: []
   # Pod-level security context (applies to all containers in the pod, including init containers)
   podSecurityContext:
@@ -707,7 +707,7 @@ webui:
   image:
     repository: zooproject/nuxt-client
     pullPolicy: IfNotPresent
-    tag: 0.1.5
+    tag: 0.1.7
   # Override container command/args. Defaults to image CMD which runs
   # `node .output/server/index.mjs` for the multi-stage slim image.
   command: []
