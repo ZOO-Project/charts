@@ -3,6 +3,84 @@ entries:
   zoo-project-dru:
   - annotations:
       artifacthub.io/changes: |
+        - kind: security
+          description: "Fix reported security vulnerability"
+          links:
+            - name: "SQL injection via OGC API GET /jobs query filters"
+              url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-6qcq-4gwx-472q
+        - kind: changed
+          description: "Update the nuxt-client image to the latest version 0.1.7"
+        - kind: fixed
+          description: "Fix reported issue #35 from the ZOO-Project charts repository"
+          links:
+            - name: "stage-out writes the results under the subfolder twice"
+              url: https://github.com/ZOO-Project/charts/issues/35
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/ZOO-Project/charts
+        - name: support
+          url: https://github.com/ZOO-Project/charts/issues
+      artifacthub.io/signKey: |
+        fingerprint: CA7BF6FEE938C3D792D42253922D79D68BED19D4
+        url: https://zoo-project.github.io/charts/pgp-public-key.asc
+    apiVersion: v2
+    appVersion: 0.2.56
+    created: "2026-12-11T16:48:59.331263727Z"
+    dependencies:
+    - condition: minio.enabled
+      name: minio
+      repository: https://charts.min.io/
+      version: 5.4.0
+    - condition: keda.enabled
+      name: keda
+      repository: https://kedacore.github.io/charts
+      version: 2.14.2
+    - condition: keda.kyverno.enabled
+      name: kyverno
+      repository: https://kyverno.github.io/kyverno/
+      version: 3.5.2
+    - condition: argo.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 0.45.22
+    - condition: argo.events.enabled
+      name: argo-events
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.4.8
+    - condition: monitoring.enabled
+      name: kube-prometheus-stack
+      repository: https://prometheus-community.github.io/helm-charts
+      version: '>=45.0.0'
+    - condition: dask.enabled
+      name: dask-gateway
+      repository: https://helm.dask.org/
+      version: 2024.1.0
+    description: A Helm chart for ZOO-Project-DRU, a processing platform for EOEPCA
+      with CWL support
+    digest: d5fecc090bade8b4c36592063bd099aaf7b0a1c5d703b86f55cb07c198b340df
+    home: https://zoo-project.org/
+    icon: https://avatars.githubusercontent.com/u/10290306?s=200&v=4
+    keywords:
+    - eoepca
+    - processing
+    - cwl
+    - workflows
+    - calrissian
+    - stac
+    - ogc
+    - ogcapi-processes
+    maintainers:
+    - email: contact@geolabs.fr
+      name: GeoLabs
+      url: https://geolabs.fr/
+    name: zoo-project-dru
+    type: application
+    urls:
+    - https://github.com/ZOO-Project/charts/releases/download/zoo-project-dru-0.12.3/zoo-project-dru-0.12.3.tgz
+    version: 0.12.3
+  - annotations:
+      artifacthub.io/changes: |
         - kind: fixed
           description: "Reject null and mistyped JSON execution inputs, emit integer outputs as int64"
           links:
@@ -5949,4 +6027,4 @@ entries:
     urls:
     - https://github.com/ZOO-Project/charts/releases/download/zoo-project-workshop-0.0.1/zoo-project-workshop-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-27T18:27:07.447363714Z"
+generated: "2026-12-11T16:48:59.331714886Z"
