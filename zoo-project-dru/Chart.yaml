@@ -23,13 +23,13 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 0.12.3
+version: 0.13.0
 
 # This is the version number of the application being deployed. This version number should be
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
-appVersion: "0.2.56"
+appVersion: "0.3.0"
 
 keywords:
   - eoepca
@@ -81,17 +81,17 @@ dependencies:
 annotations:
   artifacthub.io/changes: |
     - kind: security
-      description: "Fix reported security vulnerability"
+      description: "Fix reported security vulnerabilities by using the latest ZOO-Project Docker image version"
       links:
-        - name: "SQL injection via OGC API GET /jobs query filters"
-          url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-6qcq-4gwx-472q
-    - kind: changed
-      description: "Update the nuxt-client image to the latest version 0.1.7"
+        - name: "Out-of-bounds stack writes from the unbounded download queue"
+          url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-h4j6-8r8h-rpfc
+        - name: "Out-of-bounds writes in kvpParseInputs and kvpParseOutputs"
+          url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-pq24-rxh8-8mgr
     - kind: fixed
-      description: "Fix reported issue #35 from the ZOO-Project charts repository"
+      description: "Fix reported issue #176 from the ZOO-Project repository"
       links:
-        - name: "stage-out writes the results under the subfolder twice"
-          url: https://github.com/ZOO-Project/charts/issues/35
+        - name: "ZOO-Kernel and ZOO-FPM in separate pod: runDismiss sends SIGKILL to a PID from the other pod, and the async worker pool gets smaller over time"
+          url: https://github.com/ZOO-Project/ZOO-Project/issues/176
 
   artifacthub.io/signKey: |
     fingerprint: CA7BF6FEE938C3D792D42253922D79D68BED19D4
