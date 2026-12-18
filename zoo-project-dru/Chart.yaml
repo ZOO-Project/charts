@@ -23,13 +23,13 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 0.13.0
+version: 0.13.1
 
 # This is the version number of the application being deployed. This version number should be
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
-appVersion: "0.3.0"
+appVersion: "0.3.1"
 
 keywords:
   - eoepca
@@ -81,17 +81,7 @@ dependencies:
 annotations:
   artifacthub.io/changes: |
     - kind: security
-      description: "Fix reported security vulnerabilities by using the latest ZOO-Project Docker image version"
-      links:
-        - name: "Out-of-bounds stack writes from the unbounded download queue"
-          url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-h4j6-8r8h-rpfc
-        - name: "Out-of-bounds writes in kvpParseInputs and kvpParseOutputs"
-          url: https://github.com/ZOO-Project/ZOO-Project/security/advisories/GHSA-pq24-rxh8-8mgr
-    - kind: fixed
-      description: "Fix reported issue #176 from the ZOO-Project repository"
-      links:
-        - name: "ZOO-Kernel and ZOO-FPM in separate pod: runDismiss sends SIGKILL to a PID from the other pod, and the async worker pool gets smaller over time"
-          url: https://github.com/ZOO-Project/ZOO-Project/issues/176
+      description: "Use the latest ZOO-Project Docker image version, fixing WPS access to DRU capabilities."
 
   artifacthub.io/signKey: |
     fingerprint: CA7BF6FEE938C3D792D42253922D79D68BED19D4

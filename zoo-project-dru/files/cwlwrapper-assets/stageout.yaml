@@ -170,7 +170,7 @@ requirements:
 
               for key, asset in item.get_assets().items():
                   s3_path = os.path.normpath(
-                      os.path.join(subfolder, collection_id, item.id, os.path.basename(asset.href))
+                      os.path.join(subfolder, item.id, os.path.basename(asset.href))
                   )
                   print(f"upload {asset.href} to s3://{bucket}/{s3_path}",file=sys.stderr)
                   client.upload_file(
@@ -187,6 +187,11 @@ requirements:
 
           cat.add_child(collection)
 
+          root = f"s3://{bucket}/{subfolder}"
+          cat.set_self_href(f"{root}/catalog.json")
+          collection.set_self_href(f"{root}/collection.json")
+          for item in collection.get_items():
+              item.set_self_href(f"{root}/{item.id}/{item.id}.json")
           cat.normalize_hrefs(f"s3://{bucket}/{subfolder}")
 
           for item in collection.get_items():
