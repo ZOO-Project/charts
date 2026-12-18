@@ -4,6 +4,74 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: security
+          description: "Use the latest ZOO-Project Docker image version, fixing WPS access to DRU capabilities."
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/ZOO-Project/charts
+        - name: support
+          url: https://github.com/ZOO-Project/charts/issues
+      artifacthub.io/signKey: |
+        fingerprint: CA7BF6FEE938C3D792D42253922D79D68BED19D4
+        url: https://zoo-project.github.io/charts/pgp-public-key.asc
+    apiVersion: v2
+    appVersion: 0.3.1
+    created: "2026-12-18T19:09:28.414226419Z"
+    dependencies:
+    - condition: minio.enabled
+      name: minio
+      repository: https://charts.min.io/
+      version: 5.4.0
+    - condition: keda.enabled
+      name: keda
+      repository: https://kedacore.github.io/charts
+      version: 2.14.2
+    - condition: keda.kyverno.enabled
+      name: kyverno
+      repository: https://kyverno.github.io/kyverno/
+      version: 3.5.2
+    - condition: argo.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 0.45.22
+    - condition: argo.events.enabled
+      name: argo-events
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.4.8
+    - condition: monitoring.enabled
+      name: kube-prometheus-stack
+      repository: https://prometheus-community.github.io/helm-charts
+      version: '>=45.0.0'
+    - condition: dask.enabled
+      name: dask-gateway
+      repository: https://helm.dask.org/
+      version: 2024.1.0
+    description: A Helm chart for ZOO-Project-DRU, a processing platform for EOEPCA
+      with CWL support
+    digest: 5af53c8867b592ad0a176767746282c99e3b1a2cdbdd420a2a668ad0418a9adb
+    home: https://zoo-project.org/
+    icon: https://avatars.githubusercontent.com/u/10290306?s=200&v=4
+    keywords:
+    - eoepca
+    - processing
+    - cwl
+    - workflows
+    - calrissian
+    - stac
+    - ogc
+    - ogcapi-processes
+    maintainers:
+    - email: contact@geolabs.fr
+      name: GeoLabs
+      url: https://geolabs.fr/
+    name: zoo-project-dru
+    type: application
+    urls:
+    - https://github.com/ZOO-Project/charts/releases/download/zoo-project-dru-0.13.1/zoo-project-dru-0.13.1.tgz
+    version: 0.13.1
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: security
           description: "Fix reported security vulnerabilities by using the latest ZOO-Project Docker image version"
           links:
             - name: "Out-of-bounds stack writes from the unbounded download queue"
@@ -6105,4 +6173,4 @@ entries:
     urls:
     - https://github.com/ZOO-Project/charts/releases/download/zoo-project-workshop-0.0.1/zoo-project-workshop-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-16T17:51:13.662371365Z"
+generated: "2026-12-18T19:09:28.414499719Z"
