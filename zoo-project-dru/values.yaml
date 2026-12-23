@@ -195,7 +195,7 @@ zoofpm:
   image:
     repository: zooproject/zoo-project
     pullPolicy: IfNotPresent
-    tag: dru-529a6df7b9cabd60f52ae77fde4f57627c22a7f5
+    tag: dru-b4009ab18091062c304b3d70e0ec216073b28375
   autoscaling:
     enabled: false
   replicaCount: 1
@@ -220,7 +220,7 @@ zookernel:
   image:
     repository: zooproject/zoo-project
     pullPolicy: IfNotPresent
-    tag: dru-529a6df7b9cabd60f52ae77fde4f57627c22a7f5
+    tag: dru-b4009ab18091062c304b3d70e0ec216073b28375
   extraMountPoints: []
   # Pod-level security context (applies to all containers in the pod, including init containers)
   podSecurityContext:

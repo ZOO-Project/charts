@@ -23,13 +23,13 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 0.13.1
+version: 0.13.2
 
 # This is the version number of the application being deployed. This version number should be
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
-appVersion: "0.3.1"
+appVersion: "0.3.2"
 
 keywords:
   - eoepca
@@ -81,7 +81,9 @@ dependencies:
 annotations:
   artifacthub.io/changes: |
     - kind: security
-      description: "Use the latest ZOO-Project Docker image version, fixing WPS access to DRU capabilities."
+      description: "Fix a potential authentication bypass: reject the request when the JWT service fails."
+    - kind: security
+      description: "Use the latest ZOO-Project Docker image version, updating Go and kubectl dependencies to reduce vulnerabilities."
 
   artifacthub.io/signKey: |
     fingerprint: CA7BF6FEE938C3D792D42253922D79D68BED19D4
